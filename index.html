@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おおのみビレッジ 新サイト案</title>
+<meta name="claude:search" content="能登・七尾市大呑の一棟貸しの宿「遊心庵」を中心にした、おおのみビレッジの新しいウェブサイトの試作。宿、過ごし方、サイクリングや押し寿司などの体験、食、季節、アクセスを、章立ての読み物として日本語と英語で18ページずつ読める。縦書きの見出しと大きな写真、白と生成りに墨色の静かな旅行サイト。Onomi Village Yushin-an website draft.">
+<meta name="description" id="mdesc" content="">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website"><meta property="og:site_name" content="おおのみビレッジ / Onomi Village">
+<meta property="og:title" id="ogt" content=""><meta property="og:description" id="ogd" content=""><meta property="og:image" id="ogi" content=""><meta property="og:locale" id="ogl" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" id="canon" href=""><link rel="alternate" hreflang="ja" id="hja" href=""><link rel="alternate" hreflang="en" id="hen" href=""><link rel="alternate" hreflang="x-default" id="hx" href="">
+<script type="application/ld+json" id="ld"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital@0;1&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: each page is a read. Vertical (tategaki) chapter titles stand beside a narrow prose column; photographs run full-bleed between chapters. */
+:root{
+  --ink:#171717; --paper:#ffffff; --kinari:#fafaf5; --rule:#e0e0da; --mute:#6f6f69; --sea:#1f4e5f;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --roman:"Libre Baskerville",Georgia,serif;
+  --label:"Bebas Neue","Arial Narrow",sans-serif;
+  --gothic:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mincho);font-size:17px;line-height:2.15;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:var(--roman);font-size:16px;line-height:1.9;letter-spacing:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.label{font-family:var(--label);letter-spacing:.18em;font-size:15px;color:var(--mute)}
+h1,h2,h3{font-weight:400;line-height:1.6;text-wrap:balance;margin:0}
+p{margin:0 0 1.5em}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:22px;padding:10px clamp(16px,4vw,48px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{height:34px;width:auto}
+.brand span{font-family:var(--label);font-size:21px;letter-spacing:.14em}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:14px;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;letter-spacing:.1em}
+html[lang=en] nav a{font-family:var(--label);font-size:16px;letter-spacing:.14em}
+nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+.lang{font-family:var(--label);letter-spacing:.1em;font-size:15px;display:flex;gap:6px}
+.lang a{text-decoration:none;color:var(--mute)}.lang a[aria-current]{color:var(--ink);border-bottom:1px solid var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.2em;padding:11px 24px;border:1px solid var(--ink)}
+html[lang=en] .btn{font-family:var(--label);font-size:16px;letter-spacing:.16em}
+.btn:hover{background:#fff;color:var(--ink)}
+
+/* hero */
+.hero{position:relative;background:#1b1b1b;color:#fff;overflow:hidden}
+.hero img{width:100%;height:clamp(420px,72vh,760px);object-fit:cover;opacity:.88;animation:settle 1.8s ease-out both}
+@keyframes settle{from{transform:scale(1.04);opacity:.6}to{transform:scale(1);opacity:.88}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.42)),linear-gradient(rgba(0,0,0,0) 55%,rgba(0,0,0,.5))}
+.hero .cap{position:absolute;z-index:1;inset:0;padding:clamp(24px,6vw,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero .label{color:#fff;opacity:.85}
+.hero h1{font-size:clamp(24px,3.3vw,42px);letter-spacing:.22em;line-height:1.9}
+html[lang=ja] .hero h1{writing-mode:vertical-rl;align-self:flex-start;max-height:100%;margin-left:auto;order:2}
+html[lang=en] .hero .cap{flex-direction:column;align-items:flex-start;justify-content:flex-end}
+html[lang=en] .hero h1{font-style:italic;letter-spacing:.01em;line-height:1.35;font-size:clamp(28px,4.4vw,54px);max-width:17em}
+.hero.small img{height:clamp(300px,52vh,520px)}
+
+main section{padding:clamp(56px,9vw,128px) clamp(20px,6vw,80px)}
+.col{max-width:680px;margin:0 auto}
+.wide{max-width:1160px;margin:0 auto}
+.tint{background:var(--kinari)}
+.lead{font-size:clamp(19px,2.1vw,23px);line-height:2.3}
+html[lang=en] .lead{line-height:1.95}
+
+/* chapter: vertical title beside prose */
+.ch{display:grid;grid-template-columns:minmax(72px,auto) minmax(0,640px);gap:clamp(24px,6vw,88px);justify-content:center;align-items:start}
+.ch .ttl{display:flex;gap:14px;align-items:flex-start}
+html[lang=ja] .ch .ttl{writing-mode:vertical-rl}
+html[lang=ja] .ch .ttl h2,html[lang=ja] .hero h1{text-orientation:upright}
+.ch .no{font-family:var(--label);font-size:15px;letter-spacing:.2em;color:var(--mute)}
+html[lang=ja] .ch .no{writing-mode:horizontal-tb;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.ch h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:.18em;line-height:1.8}
+html[lang=en] .ch{grid-template-columns:minmax(0,640px)}
+html[lang=en] .ch .ttl{flex-direction:column;gap:6px;margin-bottom:10px}
+html[lang=en] .ch h2{letter-spacing:0;font-style:italic;line-height:1.4}
+.ch .body img{margin:8px 0 30px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.ch .body p:last-child{margin-bottom:0}
+.more{font-size:14px;letter-spacing:.2em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px;display:inline-block;margin-top:8px}
+.more::after{content:"　→"}
+html[lang=en] .more{font-family:var(--label);font-size:16px}
+
+/* full-bleed photograph with one line */
+.full{padding:0!important;position:relative;color:#fff;background:#1b1b1b}
+.full img{width:100%;height:clamp(320px,70vh,720px);object-fit:cover;opacity:.9}
+.full p{position:absolute;margin:0;left:clamp(20px,6vw,80px);bottom:clamp(24px,5vw,60px);font-size:clamp(18px,2.4vw,28px);letter-spacing:.16em;text-shadow:0 1px 24px rgba(0,0,0,.6);max-width:22em}
+html[lang=en] .full p{font-style:italic;letter-spacing:0}
+.quote{text-align:center}
+.quote p{font-size:clamp(22px,3.2vw,36px);line-height:2;letter-spacing:.14em;margin:0 auto;max-width:20em}
+html[lang=en] .quote p{font-style:italic;letter-spacing:0;line-height:1.6}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0 clamp(20px,6vw,80px)!important}
+.duo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* index panels on the home page */
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,6vw,88px);align-items:center}
+.panel img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.panel.rev .txt{order:-1}
+.panel .no{font-family:var(--label);font-size:15px;letter-spacing:.2em;color:var(--mute);display:block;margin-bottom:10px}
+.panel h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:.14em;margin-bottom:16px}
+html[lang=en] .panel h2{letter-spacing:0;font-style:italic}
+
+h2.plain{font-size:clamp(20px,2.4vw,26px);letter-spacing:.14em;margin-bottom:22px}
+html[lang=en] h2.plain{letter-spacing:0;font-style:italic}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,5vw,64px);align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.split.rev .txt{order:-1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:opacity .25s}
+.card:hover img{opacity:.82}
+.card h3{font-size:19px;letter-spacing:.1em}
+html[lang=en] .card h3{letter-spacing:0}
+.card p{font-size:14px;color:var(--mute);margin:0;line-height:1.8}
+dl.facts{display:grid;grid-template-columns:minmax(7em,auto) 1fr;margin:0;border-top:1px solid var(--ink);font-family:var(--gothic);font-size:15px;line-height:1.9;letter-spacing:.02em}
+html[lang=en] dl.facts{font-family:var(--roman)}
+dl.facts dt,dl.facts dd{margin:0;padding:15px 8px;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--mute);font-size:13px}
+ol.steps{list-style:none;margin:0;padding:0;border-left:1px solid var(--ink)}
+ol.steps li{padding:0 0 36px 28px;position:relative}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li::before{content:"";position:absolute;left:-4px;top:13px;width:7px;height:7px;background:var(--ink);border-radius:50%}
+ol.steps .when{font-family:var(--label);letter-spacing:.16em;color:var(--mute);font-size:15px}
+ol.steps h3{font-size:20px;letter-spacing:.1em}
+html[lang=en] ol.steps h3{letter-spacing:0}
+ol.steps p{margin:6px 0 0;font-size:16px}
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{cursor:pointer;font-size:17px}
+details p{margin:10px 0 0;font-family:var(--gothic);font-size:15px;line-height:1.9}
+html[lang=en] details p{font-family:var(--roman)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.gallery img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.book{background:var(--ink);color:#fff;text-align:center}
+.book h2{font-size:clamp(22px,3vw,32px);letter-spacing:.2em;margin:8px 0 14px}
+html[lang=en] .book h2{letter-spacing:0;font-style:italic}
+.book p{opacity:.8;max-width:34em;margin:0 auto 26px;font-size:15px}
+.book .btn{background:#fff;color:var(--ink);border-color:#fff;margin:5px}.book .btn:hover{background:transparent;color:#fff}
+.next{display:block;text-decoration:none;position:relative;color:#fff;background:#1b1b1b}
+.next img{width:100%;height:clamp(220px,38vh,380px);object-fit:cover;opacity:.55;transition:opacity .3s}
+.next:hover img{opacity:.75}
+.next div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:6px}
+.next .label{color:#fff;opacity:.8}
+.next strong{font-weight:400;font-size:clamp(22px,3vw,32px);letter-spacing:.16em}
+html[lang=en] .next strong{letter-spacing:0;font-style:italic}
+.next span.t{font-size:14px;opacity:.85}
+.note{font-family:var(--gothic);font-size:13px;line-height:1.9;color:var(--mute);border-left:2px solid var(--rule);padding-left:14px;margin:0}
+footer{background:var(--kinari);border-top:1px solid var(--rule);padding:56px clamp(20px,6vw,80px);font-size:14px;line-height:2.2}
+footer .wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
+footer a{display:block;text-decoration:none}
+footer a:hover{text-decoration:underline}
+html[lang=ja] .ch .no,html[lang=ja] .panel .no,html[lang=ja] ol.steps .when,html[lang=ja] .next .label{font-family:var(--mincho);font-size:13px;letter-spacing:.3em}
+html[lang=ja] dl.facts,html[lang=ja] details p,html[lang=ja] .note{font-family:var(--mincho);letter-spacing:.04em}
+.maps{max-width:1080px;margin:0 auto;display:grid;gap:56px}
+.maps figure{margin:0}
+.maps svg{display:block;width:100%;height:auto}
+.maps svg text{font-family:inherit;fill:#171717;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;letter-spacing:.04em}
+.maps svg text.b{font-weight:700}
+.maps svg text.o{fill:#8a2b1d;font-weight:700}
+.maps svg text.sea{fill:#fff;stroke:none;letter-spacing:.3em}
+.maps svg text.ln{stroke-width:4px}
+.maps figcaption{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px;font-size:13px;line-height:1.8;color:var(--mute)}
+.maps figcaption i{display:inline-block;width:34px;height:0;border-top:4px solid;vertical-align:middle;margin-right:8px}
+.maps figcaption i.dash{border-top:3px dotted #171717}
+.maps .near{max-width:760px;margin:0 auto;width:100%}
+html[lang=ja] h2,html[lang=ja] h3,html[lang=ja] .full p,html[lang=ja] .quote p,html[lang=ja] .next .t,html[lang=ja] .card p,html[lang=ja] summary,html[lang=ja] .book p{word-break:auto-phrase;text-wrap:balance}
+html[lang=ja] .lead,html[lang=ja] p,html[lang=ja] dd{word-break:auto-phrase;text-wrap:pretty;line-break:strict}
+.full .ph,.quote .ph,h2.plain .ph,.panel h2 .ph,.next .ph,h3 .ph{display:inline-block}
+.bookline{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:28px 0 32px;text-align:center}
+.bookline p{margin:0 0 18px;font-size:15px}
+.bookline div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (max-width:760px){
+  html[lang=ja] .ch .ttl .ph{display:inline-block}
+  nav{order:3;width:100%;gap:14px}
+  .ch{grid-template-columns:1fr}
+  html[lang=ja] .ch .ttl{writing-mode:horizontal-tb;flex-direction:column;gap:8px}
+  html[lang=ja] .ch .no{border:0;padding:0}
+  .panel.rev .txt,.split.rev .txt{order:0}
+  html[lang=ja] .hero h1{letter-spacing:.16em}
+}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}.card img,.next img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" id="brand" href="#ja-home"><span>ONOMI VILLAGE</span></a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="lang"><a id="lja" href="#ja-home">JP</a><span>/</span><a id="len" href="#en-home">EN</a></div>
+  <a class="btn" id="bookbtn" href="#ja-booking"></a>
+</div></header>
+<main id="main"></main>
+<footer><div class="wide" id="foot"></div></footer>
+<script src="content-ja.js"></script>
+<script src="content-en.js"></script>
+<script src="map.js"></script>
+<script>
+const RAKUTEN='https://hotel.travel.rakuten.co.jp/hotelinfo/plan/181306', AIRBNB='https://airbnb.com/h/onomi';
+const META={home:['ride-up','NOTO PENINSULA · NANAO'],stay:['stove','STAY · YUSHIN-AN'],rooms:['living','ROOMS'],booking:['window','RESERVATION'],howto:['seaview','A DAY AT YUSHIN-AN'],bbq:['bbq-space','BARBECUE'],experiences:['ride-sea','EXPERIENCES'],cycling:['ride-trio','CYCLING'],oshizushi:['sushi-press','OSHIZUSHI'],woodcarving:['carver-window','WOODCARVING'],farm:['field-harvest','FARM VISIT'],food:['harbor','THE TABLE'],journey:['landscape-far','3 DAYS · 2 NIGHTS'],about:['shrine-hall','ABOUT ONOMI'],seasons:['torii-wide','SEASONS'],access:['road-empty','ACCESS'],faq:['steps-back','FAQ'],trade:['ride-village','FOR TRAVEL PROFESSIONALS'],contact:['shrine','INQUIRY']};
+const NAV=[['about','ABOUT','大呑のこと'],['experiences','EXPERIENCES','出かける'],['food','FOOD','食べる'],['seasons','SEASONS','季節'],['stay','STAY','泊まる'],['access','ACCESS','アクセス']];
+const UI={ja:{book:'宿泊予約',more:'つづきを読む',next:'つぎに読む',bookH:'遊心庵に泊まる',bookP:'一日一組、最大6名さま。ご予約は楽天トラベルまたはAirbnbから承ります。',rk:'楽天トラベルで予約',ab:'Airbnbで予約'},
+ en:{book:'Book',more:'Read on',next:'Read next',bookH:'Stay at Yushin-an',bookP:'One group per night, up to six guests. Reservations are taken through Rakuten Travel or Airbnb.',rk:'Book on Rakuten Travel',ab:'Book on Airbnb'}};
+const C={ja:window.JA,en:window.EN};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ps=a=>a.map(t=>`<p>${esc(t)}</p>`).join(''), im=(n,a)=>`<img src="img/${n}.jpg" alt="${esc(a||ALT||'')}" loading="lazy">`;let ALT='';const ph=t=>esc(t).split(/(?<=[、。])/).map(x=>`<span class="ph">${x}</span>`).join('');
+function route(){const m=/^#(ja|en)-([a-z]+)$/.exec(location.hash);return m&&META[m[2]]?{l:m[1],p:m[2]}:{l:'ja',p:'home'}}
+const ML={ja:{tokyo:'東京',osaka:'大阪',kyoto:'京都',nagoya:'名古屋',kanazawa:'金沢',takaoka:'新高岡',toyama:'富山',nagano:'長野',tsuruga:'敦賀',onomi:'大呑',himi:'氷見',nanao:'七尾',tateyama:'立山連峰',hoku:'北陸新幹線',toka:'東海道新幹線',sea:'日本海',pac:'太平洋',bay:'富山湾',noto:'能登半島',t1:'車で約1時間45分',t2:'車で約1時間20分',t3:'空港から車で約1時間10分',shirakawa:'白川郷（車で約1時間30分）',notoap:'のと里山空港',lh:'北陸新幹線',lt:'東海道新幹線',ll:'特急（サンダーバード・しらさぎ）',lc:'車の道のり',c1:'金沢・新高岡まで',c2:'駅から大呑まで'},
+en:{tokyo:'TOKYO',osaka:'OSAKA',kyoto:'KYOTO',nagoya:'NAGOYA',kanazawa:'KANAZAWA',takaoka:'Shin-Takaoka',toyama:'Toyama',nagano:'Nagano',tsuruga:'Tsuruga',onomi:'ONOMI',himi:'Himi',nanao:'Nanao',tateyama:'Tateyama Range',hoku:'Hokuriku Shinkansen',toka:'Tokaido Shinkansen',sea:'Sea of Japan',pac:'Pacific Ocean',bay:'Toyama Bay',noto:'Noto Peninsula',t1:'1 hr 45 min by car',t2:'1 hr 20 min by car',t3:'1 hr 10 min from the airport',shirakawa:'Shirakawa-go (1 hr 30 min by car)',notoap:'Noto Satoyama Airport',lh:'Hokuriku Shinkansen',lt:'Tokaido Shinkansen',ll:'Limited Express (Thunderbird / Shirasagi)',lc:'By car',c1:'To Kanazawa and Shin-Takaoka',c2:'From the station to Onomi'}};
+function mapSvg(m,l,fs){const t=ML[l],an={s:'start',e:'end',m:'middle'};
+ return `<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="${l==='ja'?'大呑への交通の地図':'Map of routes to Onomi'}">${m.base}`+m.txt.map(r=>{const sea=['sea','pac','bay'].includes(r[0]);return `<text x="${r[1]}" y="${r[2]}" text-anchor="middle" font-size="${sea?fs*1.15:fs*.8}" class="${sea?'sea':'ln'}"${r[0]==='hoku'?' style="fill:#8c6d43"':r[0]==='toka'?' style="fill:#3f7fa8"':''}>${t[r[0]]}</text>`}).join('')+m.pts.map(r=>`<text x="${r[1]+r[3]}" y="${r[2]+r[4]}" text-anchor="${an[r[5]]}" font-size="${r[6]==='n'?fs*.82:r[6]==='o'?fs*1.25:fs}" class="${r[6]}">${t[r[0]]}</text>`).join('')+`</svg>`}
+function maps(l){const t=ML[l];return `<section><div class="maps"><figure>${mapSvg(MAP.wide,l,26)}<figcaption><span><i style="border-color:#b89a72"></i>${t.lh}</span><span><i style="border-color:#5a9fc9"></i>${t.lt}</span><span><i style="border-color:#171717"></i>${t.ll}</span><span><i class="dash"></i>${t.lc}</span></figcaption></figure><figure class="near">${mapSvg(MAP.near,l,24)}<figcaption><span><i style="border-color:#b89a72"></i>${t.lh}</span><span><i class="dash"></i>${t.lc}</span></figcaption></figure></div></section>`}
+function blk(b,l,i){const u=UI[l],k=b[0],go=p=>`<a class="more" href="#${l}-${p}">${u.more}</a>`,tint=i%2?' class="tint"':'';
+ if(k==='ch')return `<section${tint}><div class="ch"><div class="ttl">${b[1]?`<span class="no">${esc(b[1])}</span>`:''}<h2>${ph(b[2])}</h2></div><div class="body">${b[4]?im(b[4],b[2]):''}${ps(b[3])}${b[5]?go(b[5]):''}</div></div></section>`;
+ if(k==='map')return maps(l);
+ if(k==='full')return `<section class="full">${im(b[1],b[2])}${b[2]?`<p>${ph(b[2])}</p>`:''}</section>`;
+ if(k==='quote')return `<section class="quote${i%2?' tint':''}"><p>${b[1].split('\n').map(ph).join('<br>')}</p></section>`;
+ if(k==='duo')return `<section class="duo">${im(b[1])}${im(b[2])}</section>`;
+ if(k==='panel')return `<section${tint}><div class="wide panel${b[6]?' rev':''}">${im(b[1],b[3])}<div class="txt"><span class="no">${esc(b[2])}</span><h2>${ph(b[3])}</h2>${ps(b[4])}${go(b[5])}</div></div></section>`;
+ if(k==='p')return `<section${tint}><div class="col"><h2 class="plain">${ph(b[1])}</h2>${ps(b[2])}</div></section>`;
+ if(k==='split')return `<section${tint}><div class="wide split${i%2?' rev':''}">${im(b[1],b[2])}<div class="txt"><h2 class="plain">${ph(b[2])}</h2>${ps(b[3])}${b[4]?go(b[4]):''}</div></div></section>`;
+ if(k==='facts')return `<section${tint}><div class="col"><h2 class="plain">${ph(b[1])}</h2><dl class="facts">${b[2].map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div></section>`;
+ if(k==='cards')return `<section${tint}><div class="wide"><h2 class="plain">${ph(b[1])}</h2><div class="cards">${b[2].map(p=>{const d=C[l][p];return `<a class="card" href="#${l}-${p}">${im(META[p][0],d.card)}<span class="label">${esc(META[p][1])}</span><h3>${ph(d.card)}</h3>${d.sub?`<p>${esc(d.sub)}</p>`:''}</a>`}).join('')}</div></div></section>`;
+ if(k==='steps')return `<section${tint}><div class="col"><h2 class="plain">${ph(b[1])}</h2><ol class="steps">${b[2].map(s=>`<li><span class="when">${esc(s[0])}</span><h3>${ph(s[1])}</h3>${s[2]?`<p>${esc(s[2])}</p>`:''}</li>`).join('')}</ol></div></section>`;
+ if(k==='faq')return `<section${tint}><div class="col"><h2 class="plain">${ph(b[1])}</h2>${b[2].map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div></section>`;
+ if(k==='gallery')return `<section${tint}><div class="wide gallery">${b[1].map(g=>im(g)).join('')}</div></section>`;
+ if(k==='ext')return `<section${tint}><div class="col"><h2 class="plain">${ph(b[1])}</h2>${ps(b[2])}<a class="more" href="${b[4]}" target="_blank" rel="noopener">${esc(b[3])}</a></div></section>`;
+ if(k==='note')return `<section${tint}><div class="col"><p class="note">${esc(b[1])}</p></div></section>`;
+ if(k==='bookline')return `<section><div class="col bookline"><p>${u.bookP}</p><div><a class="btn" href="${RAKUTEN}" target="_blank" rel="noopener">${u.rk}</a><a class="btn" href="${AIRBNB}" target="_blank" rel="noopener">${u.ab}</a></div></div></section>`;
+ if(k==='book')return `<section class="book"><div class="col"><span class="label" style="color:#fff;opacity:.7">RESERVATION</span><h2>${u.bookH}</h2><p>${u.bookP}</p><a class="btn" href="${RAKUTEN}" target="_blank" rel="noopener">${u.rk}</a><a class="btn" href="${AIRBNB}" target="_blank" rel="noopener">${u.ab}</a></div></section>`;
+ if(k==='next'){const d=C[l][b[1]];return `<a class="next" href="#${l}-${b[1]}">${im(META[b[1]][0],d.card)}<div><span class="label">${u.next}</span><strong>${esc(d.card)}</strong>${b[2]?`<span class="t">${ph(b[2])}</span>`:''}</div></a>`}
+ return '';}
+/* SEO: per-page title, description, hreflang, Open Graph and schema.org JSON-LD. SITE is the public address the pages will live at; at launch each page gets its own URL (/ja/stay/ etc.) and this same data is written into static HTML. */
+const SITE='https://onomivillage.com',SEC={rooms:'stay',booking:'stay',howto:'stay',bbq:'stay',faq:'stay',cycling:'experiences',oshizushi:'experiences',woodcarving:'experiences',farm:'experiences',journey:'experiences',seasons:'about',trade:'contact'};
+function seo(l,p,d,m){const ja=l==='ja',site=ja?'おおのみビレッジ 遊心庵｜能登・七尾の一棟貸しの宿':'Onomi Village Yushin-an | A private house stay in Noto, Japan',t=d.t.replace(/\n/g,''),url=x=>`${SITE}/${x}/${p==='home'?'':p+'/'}`,
+ desc=(((d.sub?d.sub+(ja?'。':'. '):'')+(d.lead||''))||(ja?`おおのみビレッジ 遊心庵の「${t}」のページです。能登半島・七尾市大呑、富山湾と立山連峰を望む一棟貸しの宿。`:`${t}: Onomi Village Yushin-an, a private house stay in Nanao on the Noto Peninsula, overlooking Toyama Bay.`)).slice(0,ja?120:160),img=`${SITE}/img/${m[0]}.jpg`,set=(id,k,v)=>document.getElementById(id).setAttribute(k,v);
+ document.title=p==='home'?site:`${t}｜${ja?'おおのみビレッジ 遊心庵（能登・七尾）':'Onomi Village Yushin-an, Noto'}`;
+ set('mdesc','content',desc);set('ogt','content',document.title);set('ogd','content',desc);set('ogi','content',img);set('ogl','content',ja?'ja_JP':'en_US');
+ set('canon','href',url(l));set('hja','href',url('ja'));set('hen','href',url('en'));set('hx','href',url('en'));
+ const org={'@type':'Organization','@id':SITE+'/#org',name:ja?'大呑地域農泊推進協議会':'Onomi Regional Nohaku Promotion Council',url:SITE},
+ inn={'@type':'LodgingBusiness','@id':SITE+'/#yushinan',name:ja?'おおのみビレッジ 遊心庵':'Onomi Village Yushin-an',alternateName:ja?'Onomi Village Yushin-an':'おおのみビレッジ 遊心庵',
+  description:ja?'能登半島・七尾市大呑の棚田の上に建つ、一日一組の一棟貸しの宿。富山湾と立山連峰を望む。最大6名。':'A private whole-house stay for one party a day, above the rice terraces of Onomi in Nanao on the Noto Peninsula, looking over Toyama Bay to the Tateyama Range. Sleeps up to 6.',
+  url:url(l).replace(p+'/','')+'stay/',image:`${SITE}/img/window-lit.jpg`,telephone:'+81-90-5683-6916',
+  address:{'@type':'PostalAddress',postalCode:'926-0382',addressRegion:ja?'石川県':'Ishikawa',addressLocality:ja?'七尾市':'Nanao',streetAddress:ja?'花園町ワ部2-1':'Wa-bu 2-1, Hanazono-machi',addressCountry:'JP'},
+  checkinTime:'15:00',checkoutTime:'10:00',numberOfRooms:1,occupancy:{'@type':'QuantitativeValue',maxValue:6},petsAllowed:false,
+  amenityFeature:(ja?['薪ストーブ','ウッドデッキ','バーベキュー設備（無料貸出）','キッチン','無料駐車場','洗濯機','ハンモック']:['Wood stove','Deck','Barbecue equipment (free)','Kitchen','Free parking','Washing machine','Hammock']).map(n=>({'@type':'LocationFeatureSpecification',name:n,value:true})),
+  potentialAction:{'@type':'ReserveAction',target:[RAKUTEN,AIRBNB]},sameAs:[RAKUTEN,AIRBNB],containedInPlace:{'@type':'Place',name:ja?'能登半島（世界農業遺産「能登の里山里海」）':'Noto Peninsula (GIAHS: Noto’s Satoyama and Satoumi)'}},
+ crumbs=[['home',ja?'ホーム':'Home']].concat(SEC[p]?[[SEC[p],C[l][SEC[p]].card]]:[],p==='home'?[]:[[p,d.card]]),
+ g=[org,{'@type':'WebSite','@id':SITE+'/#site',url:SITE,name:ja?'おおのみビレッジ':'Onomi Village',inLanguage:['ja','en'],publisher:{'@id':SITE+'/#org'}},inn,
+  {'@type':'WebPage','@id':url(l),url:url(l),name:document.title,headline:t,description:desc,inLanguage:l,isPartOf:{'@id':SITE+'/#site'},about:{'@id':SITE+'/#yushinan'},primaryImageOfPage:img,
+   hasPart:d.b.filter(b=>['ch','p','panel'].includes(b[0])).map(b=>({'@type':'WebPageElement',name:b[0]==='panel'?b[3]:b[0]==='ch'?b[2]:b[1]}))},
+  {'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c[1],item:`${SITE}/${l}/${c[0]==='home'?'':c[0]+'/'}`}))}];
+ const fq=d.b.filter(b=>b[0]==='faq').flatMap(b=>b[2]);if(fq.length)g.push({'@type':'FAQPage',mainEntity:fq.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))});
+ if(['cycling','oshizushi','woodcarving','farm'].includes(p))g.push({'@type':'TouristAttraction',name:t,description:desc,image:img,touristType:ja?'体験・文化・食':'Experiences, culture, food',isAccessibleForFree:false,containedInPlace:{'@id':SITE+'/#yushinan'},availableLanguage:['ja','en']});
+ if(p==='journey')g.push({'@type':'TouristTrip',name:t,description:desc,itinerary:{'@type':'ItemList',itemListElement:(d.b.find(b=>b[0]==='steps')||[0,0,[]])[2].map((s,i)=>({'@type':'ListItem',position:i+1,name:`${s[0]} ${s[1]}`}))}});
+ if(p==='access')g.push({'@type':'Place',name:ja?'大呑ハウス（受付）':'Onomi House (reception)',address:inn.address,telephone:inn.telephone});
+ document.getElementById('ld').textContent=JSON.stringify({'@context':'https://schema.org','@graph':g});}
+function render(){const {l,p}=route(),d=C[l][p],m=META[p];document.documentElement.lang=l;ALT=d.t.replace(/\n/g,'');seo(l,p,d,m);
+ $('#brand').href=`#${l}-home`;$('#bookbtn').href=`#${l}-booking`;$('#bookbtn').textContent=UI[l].book;
+ $('#lja').href=`#ja-${p}`;$('#len').href=`#en-${p}`;$('#lja').toggleAttribute('aria-current',l==='ja');$('#len').toggleAttribute('aria-current',l==='en');
+ $('#nav').innerHTML=NAV.map(n=>`<a href="#${l}-${n[0]}"${n[0]===p?' aria-current="page"':''}>${l==='ja'?n[2]:n[1]}</a>`).join('');
+ $('#main').innerHTML=`<article><div class="hero${p==='home'?'':' small'}"><img src="img/${m[0]}.jpg" alt="${esc(d.t.replace(/\n/g,''))}"><div class="cap"><span class="label">${esc(m[1])}</span><h1>${esc(d.t).replace(/\n/g,'<br>')}</h1></div></div>`+(d.lead?`<section><div class="col"><p class="lead">${esc(d.lead)}</p></div></section>`:'')+d.b.map((b,i)=>blk(b,l,i)).join('')+'</article>';
+ const all=Object.keys(META),col=a=>`<div>${a.map(x=>`<a href="#${l}-${x}">${esc(C[l][x].card)}</a>`).join('')}</div>`;
+ $('#foot').innerHTML=`<div><span class="label">ONOMI VILLAGE</span><p>${l==='ja'?'石川県七尾市花園町<br>大呑地域農泊推進協議会':'Hanazono-machi, Nanao, Ishikawa, Japan<br>Onomi Regional Nohaku Promotion Council'}</p></div>`+col(all.slice(0,6))+col(all.slice(6,12))+col(all.slice(12));
+ scrollTo(0,0);}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
