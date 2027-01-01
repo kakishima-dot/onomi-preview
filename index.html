@@ -135,11 +135,12 @@ details p{margin:10px 0 0;font-family:var(--gothic);font-size:15px;line-height:1
 html[lang=en] details p{font-family:var(--roman)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.book{background:var(--ink);color:#fff;text-align:center}
+.book{background:#efebe0;color:var(--ink);text-align:center}
+.book .label{color:#5f5d55}
 .book h2{font-size:clamp(22px,3vw,32px);letter-spacing:.2em;margin:8px 0 14px}
 html[lang=en] .book h2{letter-spacing:0;font-style:italic}
-.book p{opacity:.8;max-width:34em;margin:0 auto 26px;font-size:15px}
-.book .btn{background:#fff;color:var(--ink);border-color:#fff;margin:5px}.book .btn:hover{background:transparent;color:#fff}
+.book p{max-width:34em;margin:0 auto 26px;font-size:15px}
+.book .btn{margin:5px}
 .next{display:block;text-decoration:none;position:relative;color:#fff;background:#1b1b1b}
 .next img{width:100%;height:clamp(220px,38vh,380px);object-fit:cover;opacity:.55;transition:opacity .3s}
 .next:hover img{opacity:.75}
@@ -229,7 +230,7 @@ function blk(b,l,i){const u=UI[l],k=b[0],go=p=>`<a class="more" href="#${l}-${p}
  if(k==='ext')return `<section${tint}><div class="col"><h2 class="plain">${ph(b[1])}</h2>${ps(b[2])}<a class="more" href="${b[4]}" target="_blank" rel="noopener">${esc(b[3])}</a></div></section>`;
  if(k==='note')return `<section${tint}><div class="col"><p class="note">${esc(b[1])}</p></div></section>`;
  if(k==='bookline')return `<section><div class="col bookline"><p>${u.bookP}</p><div><a class="btn" href="${RAKUTEN}" target="_blank" rel="noopener">${u.rk}</a><a class="btn" href="${AIRBNB}" target="_blank" rel="noopener">${u.ab}</a></div></div></section>`;
- if(k==='book')return `<section class="book"><div class="col"><span class="label" style="color:#fff;opacity:.7">RESERVATION</span><h2>${u.bookH}</h2><p>${u.bookP}</p><a class="btn" href="${RAKUTEN}" target="_blank" rel="noopener">${u.rk}</a><a class="btn" href="${AIRBNB}" target="_blank" rel="noopener">${u.ab}</a></div></section>`;
+ if(k==='book')return `<section class="book"><div class="col"><span class="label">RESERVATION</span><h2>${u.bookH}</h2><p>${u.bookP}</p><a class="btn" href="${RAKUTEN}" target="_blank" rel="noopener">${u.rk}</a><a class="btn" href="${AIRBNB}" target="_blank" rel="noopener">${u.ab}</a></div></section>`;
  if(k==='next'){const d=C[l][b[1]];return `<a class="next" href="#${l}-${b[1]}">${im(META[b[1]][0],d.card)}<div><span class="label">${u.next}</span><strong>${esc(d.card)}</strong>${b[2]?`<span class="t">${ph(b[2])}</span>`:''}</div></a>`}
  return '';}
 /* SEO: per-page title, description, hreflang, Open Graph and schema.org JSON-LD. SITE is the public address the pages will live at; at launch each page gets its own URL (/ja/stay/ etc.) and this same data is written into static HTML. */
